@@ -40,7 +40,7 @@ mod platform {
     pub fn try_is_wine() -> IsWineResult<bool> {
         let module_handle = unsafe { GetModuleHandleA(NTDLL_MODULE) }.map_err(|_| IsWineError)?;
 
-        // If ntdll module could not be found we return an error. 
+        // If ntdll module could not be found we return an error.
         // NOTE: This should never happen normally but if it does we have a sane default.
         if module_handle.is_invalid() {
             return Err(IsWineError);
@@ -59,6 +59,7 @@ mod platform {
 // Applications not running under windows cannot be running under wine
 #[cfg(all(not(windows), not(doc)))]
 mod platform {
+    use crate::core::IsWineResult;
     pub fn is_wine() -> bool {
         false
     }
@@ -75,6 +76,7 @@ mod platform {
 // Documentation for platform dependent symbols
 #[cfg(doc)]
 mod platform {
+    use crate::core::IsWineResult;
     /// Check if app is running under wine. Panics on failure.
     pub fn is_wine() -> bool {
         unimplemented!()
